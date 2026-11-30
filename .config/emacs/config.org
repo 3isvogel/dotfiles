@@ -10,6 +10,7 @@
 Boilerplate initialization
 + Initialize built-in package manager
 + Add MELPA to repository list
++ Add Org-mode extras to repository list
 + Use =use-package= for simpler management
 + Use =use-package-ensure= to allow ensure packages
 #+begin_src emacs-lisp
@@ -17,6 +18,9 @@ Boilerplate initialization
 
   (add-to-list
    'package-archives '("melpa" . "https://melpa.org/packages/"))
+
+  (add-to-list
+   'package-archives '("gnu" . "https://elpa.gnu.org/packages/"))
 
   ;; Require use-package for easier package include
   ;; ??? use-package provides lot of macro, this should make loading it faster
@@ -120,6 +124,23 @@ doesn't work properly in *xargs* so it's disabled for the time being
 #+end_src
 
 ** Org mode
+Configs related to org mode
+
+*** Org latex export
+Use ignore-headlines package to export sections without headlines,
+useful to keep the document organized
+
+#+begin_src emacs-lisp
+  (package-install 'org)
+  (package-install 'org-contrib)
+  
+  (require 'org)
+  (require 'ox-extra)
+  
+  (ox-extras-activate '(ignore-headlines))
+#+end_src
+
+#+RESULTS:
 
 *** Org agenda
 Configure agenda
