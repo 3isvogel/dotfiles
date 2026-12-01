@@ -50,10 +50,10 @@ ethernet _first_ {
 #         format = "B: %status %percentage %remaining"
 # }
 # battery 0 {
-#         format = "B: %status %percentage %remaining"
+#         format = "B: %percentage"
 #         hide_seconds = true
-#         low_treshold = 10
-#         treshold_type = "percentage"
+#         low_threshold = 10
+#         threshold_type = "percentage"
 #         path = /sys/class/power_supply/macsmc-battery/uevent
 # }
 
