@@ -8,5 +8,5 @@
 #
 # Following https://alindl.neocities.org/i3wm/2021/01/05/weather/
 # (Uses i3status' "read_file" rather than external script)
-*/30 * * * * curl -s 'wttr.is/?format=\%S-\%s+:+\%t+\%w+\%c\%p' > ~/.weather.cache
-@reboot      curl -s 'wttr.is/?format=\%S-\%s+:+\%t+\%w+\%c\%p' > ~/.weather.cache
+*/30 * * * * curl -s 'wttr.is/?format=\%t+\%w+\%c\%p' > ~/.weather.cache
+@reboot      curl -s 'wttr.is/?format=\%t+\%w+\%c\%p' > ~/.weather.cache

@@ -13,7 +13,7 @@ general {
 
 # Read content of weather cache to report weather
 order += "read_file weather"
-order += "ipv6"
+# order += "ipv6"
 order += "wireless _first_"
 order += "ethernet _first_"
 # NOTE: Switch to battery all for Linux, battery 0 for MacOS
@@ -33,7 +33,7 @@ read_file weather {
 }
 
 wireless _first_ {
-        format_up = "W: (%quality @ %essid) %ip"
+        format_up = "W: %essid (%bitrate)"
         format_down = "W: down"
 }
 
@@ -66,11 +66,11 @@ load {
 }
 
 memory {
-        format = "M: %used/%available"
+        format = "M: %used"
         threshold_degraded = "1G"
         format_degraded = "MEMORY < %available"
 }
 
 tztime local {
-        format = "%Y-%m-%d %a %H:%M:%S"
+        format = "%Y-%m-%d %a %H:%M"
 }
