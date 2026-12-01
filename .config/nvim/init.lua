@@ -121,3 +121,7 @@ map('n', '<leader>gs', vim.cmd.Git)
 -- Neogen
 map('n', '<leader>nf', function() require('neogen').generate() end)
 -- }}}
+
+-- Enable catppuccin {{{
+vim.cmd.colorscheme "catppuccin-nvim"
+-- }}}
