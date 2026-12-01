@@ -2,6 +2,10 @@
 # See cron(8) and crontab(5) for details.
 # m h dom mon dow command
 #
+# NOTE: Install crontabs using `crontab ~/.config/crontab`
+# NOTE: Editing crontabs using `crontab -e` original file remains unchanged
+# NOTE: To change original file: edit and install again
+#
 # Following https://alindl.neocities.org/i3wm/2021/01/05/weather/
 # (Uses i3status' "read_file" rather than external script)
 */30 * * * * curl -s 'wttr.is/?format=\%S-\%s+:+\%t+\%w+\%c\%p' > ~/.weather.cache
