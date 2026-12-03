@@ -3,11 +3,10 @@
 alias ls='ls --color=auto'
 alias ll='ls -al'
 
-alias vim='nvim'
-
 alias rm='echo command \"rm\" has been disabled on this machine, use \"trash\" or call rm by full path \"/usr/bin/rm\"'
 
-alias vim=nvim
+# EVIL mode
+alias vim='emacs -nw'
 
 export PAGER=less
 export EDITOR=nvim
@@ -33,5 +32,8 @@ if [ -z "${WAYLAND_DISPLAY}" ] && [ "${XDG_VTNR}" -eq 1 ]; then
 fi
 
 if [ -z "${I3SOCK}" ] && [ "${XDG_VTNR}" -eq 2 ]; then
+    # Do not start i3 unconditionally, as some machines might not use it
+    if read -q -t 5 -q "?[5s] Start i3? (y/N): "; then
 	exec startx /usr/bin/env i3
+    fi
 fi
