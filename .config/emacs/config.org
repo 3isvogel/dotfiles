@@ -69,6 +69,22 @@ Purely visual config
   ;; Display soft boundary for writing code
   ;; (setq display-fill-column-indicator-column t)
   ;; (global-display-fill-column-indicator-mode)
+  (setq-default indent-tabs-mode nil)
+  (setq-default tab-width 4)
+  (setq indent-line-function 'insert-tab)
+
+  (setq-default indent-tabs-mode nil
+                tab-width 4
+                standard-indent 4)
+
+  (setq c-basic-offset 4)
+
+  (add-hook 'prog-mode-hook
+          (lambda ()
+            (setq-local indent-tabs-mode nil)
+            (setq-local tab-width 4)
+            (setq-local standard-indent 4)))
+
 #+end_src
 
 Color theme
@@ -98,20 +114,20 @@ Enable spell checker in text and prog mode (text and comments)
 
 #+RESULTS:
 
-** LSP
+** LSP                                                             :DISABLED:
 LSP UI and LSP itself
 
-#+begin_src emacs-lisp
-  ;; LSP UI
-  (use-package lsp-ui
-    :ensure nil                                   ; Do not install by default
-    :commands lsp-ui-mode)                        ; Use LSP UI
-  ;; LSP
-  (use-package lsp-mode
-    :ensure nil                                   ; Do not install by default
-    :commands lsp
-    :hook
-    (lsp-mode-hook . lsp-ui-mode))                ; Use lsp UI for lsp mode
+#+begin_src emacs-lisp :tangle no
+  ;; ;; LSP UI
+  ;; (use-package lsp-ui
+  ;;   :ensure nil                                   ; Do not install by default
+  ;;   :commands lsp-ui-mode)                        ; Use LSP UI
+  ;; ;; LSP
+  ;; (use-package lsp-mode
+  ;;   :ensure nil                                   ; Do not install by default
+  ;;   :commands lsp
+  ;;   :hook
+  ;;   (lsp-mode-hook . lsp-ui-mode))                ; Use lsp UI for lsp mode
 #+end_src
 
 ** File-specific modes
@@ -127,18 +143,6 @@ Recognize markdown extension
     (add-to-list
      'auto-mode-alist                             ; Auto mode association list (associate exp to mode)
      '("\\.md\\'" . markdown-mode)))              ; Double escape into string "\.md\'" which is regex for "*\.md$"
-#+end_src
-
-** Vertico for better search                                         :BROKEN:
-Vertico is cool to preview vertical results in search, unfortunately it
-doesn't work properly in *xargs* so it's disabled for the time being
-
-#+begin_src emacs-lisp :tangle no
-  (use-package vertico
-    :disabled t                                   ; Breaks with *xargs*
-    :ensure nil
-    :init
-    (vertico-mode))                               ; Enable it right away
 #+end_src
 
 ** Org mode
