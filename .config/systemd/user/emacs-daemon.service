@@ -1,0 +1,13 @@
+[Unit]
+Description=Emacs text editor
+Documentation=info:emacs man:emacs(1) https://gnu.org/software/
+
+[Service]
+Type=notify
+ExecStart=/usr/bin/emacs --init-directory=%h/.config/emacs --fg-daemon
+ExecStop=/usr/bin/emacsclient --eval "(save-buffers-kill-emacs)"
+Restart=on-failure
+WorkingDirectory=%h
+
+[Install]
+WantedBy=default.target

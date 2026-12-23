@@ -61,34 +61,20 @@ config
 
 ** Visual config
 Purely visual config
-- Line numbers and ruler column
 
+Line numbers and ruler column
 #+begin_src emacs-lisp
-  ;; Line numbering
-  (global-display-line-numbers-mode)              ; Display line number
-  ;; Display soft boundary for writing code
-  ;; (setq display-fill-column-indicator-column t)
-  ;; (global-display-fill-column-indicator-mode)
-  (setq-default indent-tabs-mode nil)
-  (setq-default tab-width 4)
-  (setq indent-line-function 'insert-tab)
-
-  (setq-default indent-tabs-mode nil
-                tab-width 4
-                standard-indent 4)
-
-  (setq c-basic-offset 4)
-
-  (add-hook 'prog-mode-hook
-          (lambda ()
-            (setq-local indent-tabs-mode nil)
-            (setq-local tab-width 4)
-            (setq-local standard-indent 4)))
-
+  (global-display-line-numbers-mode)
 #+end_src
 
-Color theme
+Disable useless toolbar
+#+begin_src emacs-lisp
+  (tool-bar-mode -1)
+  ;; ;; Also can disable menu bar (a bit less useful)
+  ;; (menu-bar-mode -1)
+#+end_src
 
+  Color theme
 #+begin_src emacs-lisp
   (use-package catppuccin-theme
     :ensure t
@@ -140,9 +126,19 @@ Recognize markdown extension
   (use-package markdown-mode
     :ensure t
     :config
-    (add-to-list
-     'auto-mode-alist                             ; Auto mode association list (associate exp to mode)
-     '("\\.md\\'" . markdown-mode)))              ; Double escape into string "\.md\'" which is regex for "*\.md$"
+    ;;     (add-to-list
+    ;;      'auto-mode-alist                             ; Auto mode association list (associate exp to mode)
+    ;;      '("\\.md\\'" . markdown-mode)))              ; Double escape into string "\.md\'" which is regex for "*\.md$"
+    )
+#+end_src
+
+*** Arduino extension
+Recognize ino extension
+
+#+begin_src emacs-lisp
+  (add-to-list
+   'auto-mode-alist
+   '("\\.ino\\'" . c++-mode))
 #+end_src
 
 ** Org mode

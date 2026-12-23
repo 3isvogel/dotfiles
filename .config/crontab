@@ -11,4 +11,3 @@
 */30 * * * * curl -s 'wttr.is/?format=\%t+\%w+\%c\%p' > ~/.weather.cache
 # I don't intend on writing systemd unit (yet)
 @reboot      sleep 30 && curl -s 'wttr.is/?format=\%t+\%w+\%c\%p' > ~/.weather.cache
-@reboot emacs --daemon
