@@ -59,6 +59,33 @@ config
     (evil-collection-init))
 #+end_src
 
+** Indentation and whitespaces
+Config tabs and whitespaces
+- Use spaces rather than tabs
+- Tab with to 4
+- Show whitespaces + trailing in =whitespace-mode=
+
+#+begin_src emacs-lisp
+  (setq tab-width 4)
+  (setq-default indent-tabs-mode nil)
+  (setq c-basic-offset 4)
+
+  (require 'whitespace)
+  (setq whitespace-style
+        '(face
+          tabs
+          spaces
+          space-mark
+          tab-mark
+          trailing))
+  (set-face-attribute 'whitespace-trailing nil
+                      :foreground "red")
+  ;; (global-whitespace-mode 1)
+#+end_src
+
+It's possible to switch between tabs and spaces in a text file with
+=M-x tabify= and =M-x untabify=
+
 ** Visual config
 Purely visual config
 
@@ -70,11 +97,11 @@ Line numbers and ruler column
 Disable useless toolbar
 #+begin_src emacs-lisp
   (tool-bar-mode -1)
-  ;; ;; Also can disable menu bar (a bit less useful)
+  ;; ;; Also can disable menu bar (a bit more useful)
   ;; (menu-bar-mode -1)
 #+end_src
 
-  Color theme
+Color theme
 #+begin_src emacs-lisp
   (use-package catppuccin-theme
     :ensure t

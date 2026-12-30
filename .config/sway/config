@@ -175,7 +175,7 @@ input type:keyboard {
     bindsym $mod+v splitv
 
     # Switch the current container between different layout styles
-    bindsym $mod+s layout stacking
+    # bindsym $mod+s layout stacking
     bindsym $mod+w layout tabbed
     bindsym $mod+e layout toggle split
 
@@ -248,7 +248,7 @@ bindsym $mod+r mode "resize"
 
     # Special key to take a screenshot with grim
     # Capture whole screen and save
-    bindsym $mod+Shift+s exec grim "$HOME/Pictures/screenshots/$(\
+    bindsym $mod+s exec grim "$HOME/Pictures/screenshots/$(\
 	swaymsg -t get_tree\
 	| jq '.. | select(.type?) | select(.focused==true) | if (.app_id!=null) then .app_id else .name end'\
 	| tr -d '"')-$(date +%F_%H%M%S_%3N).png"
